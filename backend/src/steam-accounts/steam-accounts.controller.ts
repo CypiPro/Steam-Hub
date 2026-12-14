@@ -23,6 +23,12 @@ export class SteamAccountsController {
         summary: "Get linked steam accounts",
         description: "Returns all steam accounts that current user has linked to their account."
     })
+    @ApiOkResponse({
+        description: "Successfully retrieved accounts."
+    })
+    @ApiBadGatewayResponse({
+        description: "Database error"
+    })
     getAccountInfo(@CurrentUser('userId') userId: number) {
         return this.steamAccountsService.getAccounts(userId);
     }
@@ -66,6 +72,12 @@ export class SteamAccountsController {
         summary: "Link a steam account",
         description: "Links the provided steam account to the current users account."
     })
+    @ApiOkResponse({
+        description: "Account successfully linked"
+    })
+    @ApiBadGatewayResponse({
+        description: "Database error"
+    })
     @ApiUnauthorizedResponse(UnauthorizedResponseOptions)
 
     @ApiParam({
@@ -88,6 +100,12 @@ export class SteamAccountsController {
     @ApiOperation({
         summary: "Edit account details",
         description: "Allows for changing certain linked steam account details. Does not make any changes steam-side."
+    })
+    @ApiOkResponse({
+        description: "Account edit successful"
+    })
+    @ApiBadGatewayResponse({
+        description: "Database error"
     })
     @ApiUnauthorizedResponse(UnauthorizedResponseOptions)
 
@@ -112,6 +130,12 @@ export class SteamAccountsController {
     @ApiOperation({
         summary: "Unlink steam account",
         description: "Unlinks the provided steam account from the current users account."
+    })
+    @ApiOkResponse({
+        description: "Account successfully unlinked"
+    })
+    @ApiBadGatewayResponse({
+        description: "Database error"
     })
     @ApiUnauthorizedResponse(UnauthorizedResponseOptions)
 

@@ -52,6 +52,12 @@ __decorate([
         summary: "Get linked steam accounts",
         description: "Returns all steam accounts that current user has linked to their account."
     }),
+    (0, swagger_1.ApiOkResponse)({
+        description: "Successfully retrieved accounts."
+    }),
+    (0, swagger_1.ApiBadGatewayResponse)({
+        description: "Database error"
+    }),
     __param(0, (0, current_user_decorator_1.CurrentUser)('userId')),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Number]),
@@ -94,6 +100,12 @@ __decorate([
         summary: "Link a steam account",
         description: "Links the provided steam account to the current users account."
     }),
+    (0, swagger_1.ApiOkResponse)({
+        description: "Account successfully linked"
+    }),
+    (0, swagger_1.ApiBadGatewayResponse)({
+        description: "Database error"
+    }),
     (0, swagger_1.ApiUnauthorizedResponse)(unauthorized_response_options_1.UnauthorizedResponseOptions),
     (0, swagger_1.ApiParam)({
         name: 'steamId',
@@ -114,6 +126,12 @@ __decorate([
     (0, swagger_1.ApiOperation)({
         summary: "Edit account details",
         description: "Allows for changing certain linked steam account details. Does not make any changes steam-side."
+    }),
+    (0, swagger_1.ApiOkResponse)({
+        description: "Account edit successful"
+    }),
+    (0, swagger_1.ApiBadGatewayResponse)({
+        description: "Database error"
     }),
     (0, swagger_1.ApiUnauthorizedResponse)(unauthorized_response_options_1.UnauthorizedResponseOptions),
     (0, swagger_1.ApiParam)({
@@ -136,6 +154,12 @@ __decorate([
     (0, swagger_1.ApiOperation)({
         summary: "Unlink steam account",
         description: "Unlinks the provided steam account from the current users account."
+    }),
+    (0, swagger_1.ApiOkResponse)({
+        description: "Account successfully unlinked"
+    }),
+    (0, swagger_1.ApiBadGatewayResponse)({
+        description: "Database error"
     }),
     (0, swagger_1.ApiUnauthorizedResponse)(unauthorized_response_options_1.UnauthorizedResponseOptions),
     (0, swagger_1.ApiParam)({

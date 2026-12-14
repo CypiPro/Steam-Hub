@@ -2,7 +2,7 @@ import { Body, Controller, Delete, Get, Param, Post, Req, Res, UnauthorizedExcep
 import { AuthService } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
-import { ApiBadRequestResponse, ApiBearerAuth, ApiConflictResponse, ApiCreatedResponse, ApiOkResponse, ApiOperation, ApiUnauthorizedResponse } from '@nestjs/swagger';
+import { ApiBadGatewayResponse, ApiBadRequestResponse, ApiBearerAuth, ApiConflictResponse, ApiCreatedResponse, ApiOkResponse, ApiOperation, ApiUnauthorizedResponse } from '@nestjs/swagger';
 import { LoginResponseDto } from './dto/login-response.dto';
 import express from 'express';
 import * as currentUserDecorator from '../common/decorators/current-user.decorator';
@@ -53,6 +53,10 @@ export class AuthController {
     @ApiConflictResponse({
         description: 'An account with this email already exists.',
     })
+    @ApiBadGatewayResponse({
+        description: 'Database error.'
+    })
+
     register(@Body() dto: RegisterDto) {
         return this.authService.register(
             dto.email,
@@ -76,6 +80,10 @@ export class AuthController {
     @ApiUnauthorizedResponse({
         description: 'Invalid email or password.',
     })
+    @ApiBadGatewayResponse({
+        description: `Database error.`
+    })
+
     async login(
         @Body() dto: LoginDto,
         @Res({ passthrough: true }) res: express.Response
@@ -100,7 +108,10 @@ export class AuthController {
         summary: "Log out from the current session"
     })
     @ApiOkResponse({
-
+        description: "Successfully logged out"
+    })
+    @ApiBadGatewayResponse({
+        description: "Database error"
     })
     @ApiUnauthorizedResponse(UnauthorizedResponseOptions)
     
@@ -122,6 +133,14 @@ export class AuthController {
     @ApiOperation({
         summary: "Log out from all sessions"
     })
+    @ApiOkResponse({
+        description: "Successfully logged out"
+    })
+    @ApiBadGatewayResponse({
+        description: "Database error"
+    })
+    @ApiUnauthorizedResponse(UnauthorizedResponseOptions)
+
     async logoutAll(
         @currentUserDecorator.CurrentUser('userId') userId: number,
         @Res({ passthrough: true }) res: express.Response
@@ -138,6 +157,13 @@ export class AuthController {
     @ApiOperation({
         summary: "Get all active sessions"
     })
+    @ApiOkResponse({
+        description: "Successfully retrieved session info"
+    })
+    @ApiBadGatewayResponse({
+        description: "Database error"
+    })
+    @ApiUnauthorizedResponse(UnauthorizedResponseOptions)
     async getSesions(
         @currentUserDecorator.CurrentUser() user: currentUserDecorator.AuthenticatedUser
     ) {
@@ -155,7 +181,10 @@ export class AuthController {
         summary: "Revoke a session by ID"
     })
     @ApiOkResponse({
-        
+        description: "Session revoked"  
+    })
+    @ApiBadGatewayResponse({
+        description: "Database error"
     })
     @ApiUnauthorizedResponse(UnauthorizedResponseOptions)
 
@@ -173,14 +202,15 @@ export class AuthController {
     
     // -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
     @Post('refresh')
-    @ApiBearerAuth('jwt')
-    @UseGuards(JwtAuthGuard)
     @ApiOperation({
         summary: 'Refresh access token',
         description: 'Uses the refresh token stored in an HttpOnly cookie to issue a new access token and rotate the refresh token.'
     })
     @ApiOkResponse({
         description: 'Tokens successfully refreshed.'
+    })
+    @ApiBadGatewayResponse({
+        description: "Database error"
     })
     @ApiUnauthorizedResponse({
         description: 'Refresh token is missing, invalid, or expired.'

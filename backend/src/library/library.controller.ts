@@ -1,6 +1,6 @@
 import { Controller, Get, Query } from '@nestjs/common';
 import { LibraryService } from './library.service';
-import { ApiBadRequestResponse, ApiBearerAuth, ApiOkResponse, ApiOperation, ApiUnauthorizedResponse } from '@nestjs/swagger';
+import { ApiBadGatewayResponse, ApiBadRequestResponse, ApiBearerAuth, ApiOkResponse, ApiOperation, ApiUnauthorizedResponse } from '@nestjs/swagger';
 import { GetLibraryDto } from './dto/get-library.dto';
 import { GetLibraryResultsDto } from './dto/get-library-results.dto';
 import { UnauthorizedResponseOptions } from '../common/responses/unauthorized-response.options';
@@ -21,6 +21,9 @@ export class LibraryController {
     })
     @ApiBadRequestResponse({
         description: "Invalid query parameters."
+    })
+    @ApiBadGatewayResponse({
+        description: ""
     })
     @ApiUnauthorizedResponse(UnauthorizedResponseOptions)
 

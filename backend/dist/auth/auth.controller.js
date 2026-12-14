@@ -141,6 +141,9 @@ __decorate([
     (0, swagger_1.ApiConflictResponse)({
         description: 'An account with this email already exists.',
     }),
+    (0, swagger_1.ApiBadGatewayResponse)({
+        description: 'Database error.'
+    }),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [register_dto_1.RegisterDto]),
@@ -162,6 +165,9 @@ __decorate([
     (0, swagger_1.ApiUnauthorizedResponse)({
         description: 'Invalid email or password.',
     }),
+    (0, swagger_1.ApiBadGatewayResponse)({
+        description: `Database error.`
+    }),
     __param(0, (0, common_1.Body)()),
     __param(1, (0, common_1.Res)({ passthrough: true })),
     __metadata("design:type", Function),
@@ -175,7 +181,12 @@ __decorate([
     (0, swagger_1.ApiOperation)({
         summary: "Log out from the current session"
     }),
-    (0, swagger_1.ApiOkResponse)({}),
+    (0, swagger_1.ApiOkResponse)({
+        description: "Successfully logged out"
+    }),
+    (0, swagger_1.ApiBadGatewayResponse)({
+        description: "Database error"
+    }),
     (0, swagger_1.ApiUnauthorizedResponse)(unauthorized_response_options_1.UnauthorizedResponseOptions),
     __param(0, currentUserDecorator.CurrentUser()),
     __param(1, (0, common_1.Res)({ passthrough: true })),
@@ -190,6 +201,13 @@ __decorate([
     (0, swagger_1.ApiOperation)({
         summary: "Log out from all sessions"
     }),
+    (0, swagger_1.ApiOkResponse)({
+        description: "Successfully logged out"
+    }),
+    (0, swagger_1.ApiBadGatewayResponse)({
+        description: "Database error"
+    }),
+    (0, swagger_1.ApiUnauthorizedResponse)(unauthorized_response_options_1.UnauthorizedResponseOptions),
     __param(0, currentUserDecorator.CurrentUser('userId')),
     __param(1, (0, common_1.Res)({ passthrough: true })),
     __metadata("design:type", Function),
@@ -203,6 +221,13 @@ __decorate([
     (0, swagger_1.ApiOperation)({
         summary: "Get all active sessions"
     }),
+    (0, swagger_1.ApiOkResponse)({
+        description: "Successfully retrieved session info"
+    }),
+    (0, swagger_1.ApiBadGatewayResponse)({
+        description: "Database error"
+    }),
+    (0, swagger_1.ApiUnauthorizedResponse)(unauthorized_response_options_1.UnauthorizedResponseOptions),
     __param(0, currentUserDecorator.CurrentUser()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Object]),
@@ -215,7 +240,12 @@ __decorate([
     (0, swagger_1.ApiOperation)({
         summary: "Revoke a session by ID"
     }),
-    (0, swagger_1.ApiOkResponse)({}),
+    (0, swagger_1.ApiOkResponse)({
+        description: "Session revoked"
+    }),
+    (0, swagger_1.ApiBadGatewayResponse)({
+        description: "Database error"
+    }),
     (0, swagger_1.ApiUnauthorizedResponse)(unauthorized_response_options_1.UnauthorizedResponseOptions),
     __param(0, currentUserDecorator.CurrentUser()),
     __param(1, (0, common_1.Param)('id')),
@@ -226,14 +256,15 @@ __decorate([
 ], AuthController.prototype, "revokeSession", null);
 __decorate([
     (0, common_1.Post)('refresh'),
-    (0, swagger_1.ApiBearerAuth)('jwt'),
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     (0, swagger_1.ApiOperation)({
         summary: 'Refresh access token',
         description: 'Uses the refresh token stored in an HttpOnly cookie to issue a new access token and rotate the refresh token.'
     }),
     (0, swagger_1.ApiOkResponse)({
         description: 'Tokens successfully refreshed.'
+    }),
+    (0, swagger_1.ApiBadGatewayResponse)({
+        description: "Database error"
     }),
     (0, swagger_1.ApiUnauthorizedResponse)({
         description: 'Refresh token is missing, invalid, or expired.'

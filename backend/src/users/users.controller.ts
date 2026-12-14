@@ -16,7 +16,7 @@ export class UsersController {
     // -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
     @Get('me')
     @ApiOperation({
-        summary: "Get current users data"
+        summary: "Get current users data",
     })
     @ApiOkResponse({
         description: "Successfully retrieved account user info.",
@@ -35,6 +35,12 @@ export class UsersController {
     @Patch('me')
     @ApiOperation({
         summary: "Update current users data"
+    })
+    @ApiOkResponse({
+        summary: "Data update successful"
+    })
+    @ApiBadGatewayResponse({
+        description: "Database error."
     })
     @ApiUnauthorizedResponse(UnauthorizedResponseOptions)
 

@@ -42,6 +42,9 @@ __decorate([
     (0, swagger_1.ApiBadRequestResponse)({
         description: "Invalid query parameters."
     }),
+    (0, swagger_1.ApiBadGatewayResponse)({
+        description: ""
+    }),
     (0, swagger_1.ApiUnauthorizedResponse)(unauthorized_response_options_1.UnauthorizedResponseOptions),
     __param(0, (0, common_1.Query)()),
     __metadata("design:type", Function),

@@ -40,7 +40,7 @@ exports.UsersController = UsersController;
 __decorate([
     (0, common_1.Get)('me'),
     (0, swagger_1.ApiOperation)({
-        summary: "Get current users data"
+        summary: "Get current users data",
     }),
     (0, swagger_1.ApiOkResponse)({
         description: "Successfully retrieved account user info.",
@@ -59,6 +59,12 @@ __decorate([
     (0, common_1.Patch)('me'),
     (0, swagger_1.ApiOperation)({
         summary: "Update current users data"
+    }),
+    (0, swagger_1.ApiOkResponse)({
+        summary: "Data update successful"
+    }),
+    (0, swagger_1.ApiBadGatewayResponse)({
+        description: "Database error."
     }),
     (0, swagger_1.ApiUnauthorizedResponse)(unauthorized_response_options_1.UnauthorizedResponseOptions),
     __param(0, (0, current_user_decorator_1.CurrentUser)("userId")),

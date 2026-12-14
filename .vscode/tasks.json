@@ -1,0 +1,70 @@
+
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Docker: Start Steam Hub",
+      "type": "shell",
+      "command": "docker builder prune -f; docker image prune -f; if ($LASTEXITCODE -eq 0) { docker compose up }",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": false
+      }
+    },
+    {
+      "label": "Docker: Start Steam Hub (Build)",
+      "type": "shell",
+      "command": "docker builder prune -f; if ($LASTEXITCODE -eq 0) { docker compose up --build }",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Docker: Stop Steam Hub",
+      "type": "shell",
+      "command": "docker compose down; if ($LASTEXITCODE -eq 0) { docker builder prune -f; docker image prune -f }",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Docker: Restart Steam Hub",
+      "type": "shell",
+      "command": "docker compose restart",
+      "problemMatcher": []
+    },
+    {
+      "label": "Docker: View Logs",
+      "type": "shell",
+      "command": "docker compose logs -f",
+      "problemMatcher": [],
+      "isBackground": true
+    },
+    {
+      "label": "Docker: Check Containers",
+      "type": "shell",
+      "command": "docker compose ps",
+      "problemMatcher": []
+    },
+    {
+      "label": "Docker: Rebuild Everything",
+      "type": "shell",
+      "command": "docker compose down; if ($LASTEXITCODE -eq 0) { docker builder prune -af; if ($LASTEXITCODE -eq 0) { docker image prune -af; if ($LASTEXITCODE -eq 0) { docker compose build --no-cache; if ($LASTEXITCODE -eq 0) { docker compose up } } } }",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    }
+  ]
+}

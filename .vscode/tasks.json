@@ -5,7 +5,7 @@
     {
       "label": "Docker: Start Steam Hub",
       "type": "shell",
-      "command": "docker compose up",
+      "command": "docker builder prune -f; docker image prune -f; if ($LASTEXITCODE -eq 0) { docker compose up }",
       "group": {
         "kind": "build",
         "isDefault": true
@@ -20,7 +20,7 @@
     {
       "label": "Docker: Start Steam Hub (Build)",
       "type": "shell",
-      "command": "docker compose up --build",
+      "command": "docker builder prune -f; if ($LASTEXITCODE -eq 0) { docker compose up --build }",
       "problemMatcher": [],
       "presentation": {
         "reveal": "always",
@@ -30,7 +30,7 @@
     {
       "label": "Docker: Stop Steam Hub",
       "type": "shell",
-      "command": "docker compose down",
+      "command": "docker compose down; if ($LASTEXITCODE -eq 0) { docker builder prune -f; docker image prune -f }",
       "problemMatcher": [],
       "presentation": {
         "reveal": "always",
@@ -59,8 +59,12 @@
     {
       "label": "Docker: Rebuild Everything",
       "type": "shell",
-      "command": "docker compose down && docker compose build --no-cache && docker compose up",
-      "problemMatcher": []
+      "command": "docker compose down; if ($LASTEXITCODE -eq 0) { docker builder prune -af; if ($LASTEXITCODE -eq 0) { docker image prune -af; if ($LASTEXITCODE -eq 0) { docker compose build --no-cache; if ($LASTEXITCODE -eq 0) { docker compose up } } } }",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
     }
   ]
 }
